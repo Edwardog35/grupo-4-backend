@@ -1,7 +1,7 @@
 {
   "group": "loopi",
   "name": "kids4kids",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "API Taller U de Chile – Backend",
   "url": "www.kids4kids.com",
   "author": {
@@ -14,6 +14,7 @@
   "scripts": {
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "start:dev": "nest start --watch",
     "start": "nest start",
     "dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",

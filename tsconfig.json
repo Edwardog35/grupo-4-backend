@@ -1,13 +1,16 @@
 {
   "compilerOptions": {
     "module": "commonjs",
-    "target": "ES2023",
-    "outDir": "./dist",
-    "baseUrl": "./",
+    "target": "es2019",
+    "baseUrl": ".",
+    "paths": { "src/*": ["src/*"] },
 
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
+    "rootDir": ".",
+    "outDir": "./dist",
+
     "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
 
     "declaration": true,
     "removeComments": true,
@@ -21,6 +24,8 @@
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false
+  },
+  "ts-node": {
+    "require": ["tsconfig-paths/register"]
   }
 }
-
