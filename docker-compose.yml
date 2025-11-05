@@ -1,4 +1,4 @@
-version: '3.8'
+
 
 services:
   mysql:
@@ -10,21 +10,28 @@ services:
     
     ports:
     - "3307:3306"
+    
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p55225522"]
+      timeout: 30s
+      retries: 10
+      start_period: 40s
 
   flyway:
-    image: flyway/flyway:10.20.1-alpine
+    image: flyway/flyway:11.15.0-alpine
     container_name: kids4kids-flyway
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     volumes:
       - ./src/database/mysql:/flyway/sql
     environment:
-      FLYWAY_URL: jdbc:mysql://mysql:3306/kids4kids
+      FLYWAY_URL: jdbc:mysql://mysql:3306/kids4kids?allowPublicKeyRetrieval=true&useSSL=false
       FLYWAY_USER: root
       FLYWAY_PASSWORD: 55225522
       FLYWAY_SCHEMAS: kids4kids
-      FLYWAY_CONNECT_RETRIES: 60
-      FLYWAY_DRIVER_PROPERTIES: allowPublicKeyRetrieval=true
+      FLYWAY_CONNECT_RETRIES: 3
+
     command: -locations=filesystem:/flyway/sql migrate
   
   api:
@@ -33,7 +40,8 @@ services:
       dockerfile: Dockerfile
     container_name: kids4kids-api
     depends_on:
-      - flyway
+      flyway:
+        condition: service_completed_successfully
 
     environment:
       DB_HOST: mysql
@@ -43,5 +51,6 @@ services:
       DB_NAME: kids4kids
     ports:
       - "3000:8080"
+    
 
 
