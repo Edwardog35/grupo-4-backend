@@ -1,7 +1,4 @@
 
-
-
-
 INSERT INTO CATEGORIES (id, category) VALUES
 (1, 'chaquetas'),
 (2, 'pantalones'),
@@ -26,89 +23,116 @@ INSERT INTO SIZES (id, size) VALUES
 (10, '3 años');
 
 INSERT INTO STATES (id, state) VALUES
-(1, 'sin detalle'),
-(2, 'poco uso'),
-(3, 'como nuevo');
+(1, 'nuevo'),
+(2, 'sin detalle'),
+(3, 'poco uso'),
+(4, 'como nuevo');
 
 INSERT INTO GENDERS (id, gender) VALUES
-(1, 'Masculino'),
-(2, 'Femenino'),
-(3, 'Unisex');
+(1, 'masculino'),
+(2, 'femenino'),
+(3, 'unisex');
 
 
-INSERT INTO USERS (id, name, lastname, phone, email, password_hash, is_active, role, login_attempts, created_at, updated_at) VALUES
-('770e8400-e29b-41d4-a716-446655440001', 'Juan', 'Pérez', '+56912345678', 'juan.perez@test.cl', '$2b$10$examplehash123456789012', true, 'user', 0, NOW(), NOW()),
-('770e8400-e29b-41d4-a716-446655440002', 'María', 'González', '+56987654321', 'maria.gonzalez@test.cl', '$2b$10$examplehash123456789012', true, 'user', 0, NOW(), NOW()),
-('770e8400-e29b-41d4-a716-446655440003', 'Carlos', 'López', '+56911223344', 'carlos.lopez@test.cl', '$2b$10$examplehash123456789012', true, 'premium', 0, NOW(), NOW()),
-('770e8400-e29b-41d4-a716-446655440004', 'Ana', 'Martínez', '+56955667788', 'ana.martinez@test.cl', '$2b$10$examplehash123456789012', true, 'user', 0, NOW(), NOW()),
-('770e8400-e29b-41d4-a716-446655440005', 'Pedro', 'Sánchez', '+56999887766', 'pedro.sanchez@test.cl', '$2b$10$examplehash123456789012', true, 'user', 0, NOW(), NOW()),
-('770e8400-e29b-41d4-a716-446655440006', 'Laura', 'Rodríguez', '+56944332211', 'laura.rodriguez@test.cl', '$2b$10$examplehash123456789012', true, 'premium', 0, NOW(), NOW()),
-('770e8400-e29b-41d4-a716-446655440007', 'Diego', 'Fernández', '+56966778899', 'diego.fernandez@test.cl', '$2b$10$examplehash123456789012', true, 'user', 0, NOW(), NOW()),
-('770e8400-e29b-41d4-a716-446655440008', 'Sofía', 'García', '+56922334455', 'sofia.garcia@test.cl', '$2b$10$examplehash123456789012', true, 'user', 0, NOW(), NOW()),
-('770e8400-e29b-41d4-a716-446655440009', 'Miguel', 'Torres', '+56977889900', 'miguel.torres@test.cl', '$2b$10$examplehash123456789012', true, 'admin', 0, NOW(), NOW()),
-('770e8400-e29b-41d4-a716-446655440010', 'Elena', 'Ramírez', '+56933445566', 'elena.ramirez@test.cl', '$2b$10$examplehash123456789012', true, 'developer', 0, NOW(), NOW());
+INSERT INTO AUTH (id, name, lastname, phone, email, password) VALUES
+('a1b2c3d4-e5f6-7890-abcd-ef1234567891', 'Juan', 'Pérez', '+56912345678', 'juan.perez@test.cl', '$2b$10$hashedpassword1'),
+('a1b2c3d4-e5f6-7890-abcd-ef1234567892', 'María', 'González', '+56987654321', 'maria.gonzalez@test.cl', '$2b$10$hashedpassword2'),
+('a1b2c3d4-e5f6-7890-abcd-ef1234567893', 'Carlos', 'López', '+56911223344', 'carlos.lopez@test.cl', '$2b$10$hashedpassword3'),
+('a1b2c3d4-e5f6-7890-abcd-ef1234567894', 'Ana', 'Martínez', '+56955667788', 'ana.martinez@test.cl', '$2b$10$hashedpassword4'),
+('a1b2c3d4-e5f6-7890-abcd-ef1234567895', 'Pedro', 'Sánchez', '+56999887766', 'pedro.sanchez@test.cl', '$2b$10$hashedpassword5'),
+('a1b2c3d4-e5f6-7890-abcd-ef1234567896', 'Laura', 'Rodríguez', '+56944332211', 'laura.rodriguez@test.cl', '$2b$10$hashedpassword6'),
+('a1b2c3d4-e5f6-7890-abcd-ef1234567897', 'Diego', 'Fernández', '+56966778899', 'diego.fernandez@test.cl', '$2b$10$hashedpassword7'),
+('a1b2c3d4-e5f6-7890-abcd-ef1234567898', 'Sofía', 'García', '+56922334455', 'sofia.garcia@test.cl', '$2b$10$hashedpassword8'),
+('a1b2c3d4-e5f6-7890-abcd-ef1234567899', 'Miguel', 'Torres', '+56977889900', 'miguel.torres@test.cl', '$2b$10$hashedpassword9'),
+('a1b2c3d4-e5f6-7890-abcd-ef1234567800', 'Elena', 'Ramírez', '+56933445566', 'elena.ramirez@test.cl', '$2b$10$hashedpassword10');
 
 
-INSERT INTO PRODUCTS (id, name, description, outstanding, quantity, price, available, category, state, gender, size, created_at, updated_at) VALUES
-('550e8400-e29b-41d4-a716-446655440001', 'chaqueta invierno niño', 'Chaqueta térmica impermeable para niños, con forro polar interior y capucha desmontable.', true, 4, 35000, true, 1, 3, 1, 1, NOW(), NOW()),
-('550e8400-e29b-41d4-a716-446655440002', 'pantalón jeans niña', 'Jeans elasticados para niñas, corte slim fit, color azul oscuro.', false, 6, 22000, true, 2, 2, 2, 2, NOW(), NOW()),
-('550e8400-e29b-41d4-a716-446655440003', 'zapatillas deportivas unisex', 'Zapatillas deportivas livianas, con suela antideslizante y ventilación.', true, 10, 28000, true, 3, 1, 3, 3, NOW(), NOW()),
-('550e8400-e29b-41d4-a716-446655440004', 'polerón niño', 'Polerón de algodón con cierre frontal y bolsillos, ideal para días fríos de otoño e invierno.', false, 5, 18000, true, 4, 3, 1, 4, NOW(), NOW()),
-('550e8400-e29b-41d4-a716-446655440005', 'vestido niña verano', 'Vestido de algodón fresco, estampado floral, ideal para niñas en días soleados.', true, 3, 25000, true, 5, 2, 2, 5, NOW(), NOW()),
-('550e8400-e29b-41d4-a716-446655440006', 'camisa manga larga niño', 'Camisa de algodón 100%, color celeste, con botones al frente y bolsillo lateral.', false, 7, 21000, true, 6, 1, 1, 6, NOW(), NOW()),
-('550e8400-e29b-41d4-a716-446655440007', 'falda plisada niña', 'Falda plisada en tela ligera, color rosado pastel, con elástico ajustable en la cintura.', true, 4, 19000, true, 7, 3, 2, 7, NOW(), NOW()),
-('550e8400-e29b-41d4-a716-446655440008', 'buzo deportivo unisex', 'Conjunto deportivo de dos piezas (chaqueta + pantalón), material respirable, ideal para actividad física.', false, 8, 30000, true, 8, 2, 3, 8, NOW(), NOW()),
-('550e8400-e29b-41d4-a716-446655440009', 'chaqueta jeans niña', 'Chaqueta de mezclilla clásica, resistente y con bolsillos frontales, tallas 6 a 10 años.', true, 5, 27000, true, 1, 1, 2, 9, NOW(), NOW()),
-('550e8400-e29b-41d4-a716-446655440010', 'sandalias verano unisex', 'Sandalias cómodas con ajuste de velcro, suela antideslizante, disponibles en tallas 25 a 30.', false, 12, 15000, true, 9, 3, 3, 10, NOW(), NOW());
+INSERT INTO USERS (id, auth_id, is_active, role, login_attempts, created_at, updated_at) VALUES
+('b1c2d3e4-f5g6-7890-bcde-fg1234567891', 'a1b2c3d4-e5f6-7890-abcd-ef1234567891', true, 'user', 0, NOW(), NOW()),
+('b1c2d3e4-f5g6-7890-bcde-fg1234567892', 'a1b2c3d4-e5f6-7890-abcd-ef1234567892', true, 'user', 0, NOW(), NOW()),
+('b1c2d3e4-f5g6-7890-bcde-fg1234567893', 'a1b2c3d4-e5f6-7890-abcd-ef1234567893', true, 'premium', 0, NOW(), NOW()),
+('b1c2d3e4-f5g6-7890-bcde-fg1234567894', 'a1b2c3d4-e5f6-7890-abcd-ef1234567894', true, 'user', 0, NOW(), NOW()),
+('b1c2d3e4-f5g6-7890-bcde-fg1234567895', 'a1b2c3d4-e5f6-7890-abcd-ef1234567895', true, 'user', 0, NOW(), NOW()),
+('b1c2d3e4-f5g6-7890-bcde-fg1234567896', 'a1b2c3d4-e5f6-7890-abcd-ef1234567896', true, 'premium', 0, NOW(), NOW()),
+('b1c2d3e4-f5g6-7890-bcde-fg1234567897', 'a1b2c3d4-e5f6-7890-abcd-ef1234567897', true, 'user', 0, NOW(), NOW()),
+('b1c2d3e4-f5g6-7890-bcde-fg1234567898', 'a1b2c3d4-e5f6-7890-abcd-ef1234567898', true, 'user', 0, NOW(), NOW()),
+('b1c2d3e4-f5g6-7890-bcde-fg1234567899', 'a1b2c3d4-e5f6-7890-abcd-ef1234567899', true, 'admin', 0, NOW(), NOW()),
+('b1c2d3e4-f5g6-7890-bcde-fg1234567800', 'a1b2c3d4-e5f6-7890-abcd-ef1234567800', true, 'developer', 0, NOW(), NOW());
+
+
+INSERT INTO ADD_PRODUCT (id, name, description, quantity, price, category, state, gender, size) VALUES
+('c1d2e3f4-g5h6-7890-cdef-gh1234567891', 'chaqueta invierno niño', 'Chaqueta térmica impermeable para niños, con forro polar interior y capucha desmontable.', 4, 35000, 1, 4, 1, 1),
+('c1d2e3f4-g5h6-7890-cdef-gh1234567892', 'pantalón jeans niña', 'Jeans elasticados para niñas, corte slim fit, color azul oscuro.', 6, 22000, 2, 3, 2, 2),
+('c1d2e3f4-g5h6-7890-cdef-gh1234567893', 'zapatillas deportivas unisex', 'Zapatillas deportivas livianas, con suela antideslizante y ventilación.', 10, 28000, 3, 2, 3, 3),
+('c1d2e3f4-g5h6-7890-cdef-gh1234567894', 'polerón niño', 'Polerón de algodón con cierre frontal y bolsillos, ideal para días fríos de otoño e invierno.', 5, 18000, 4, 4, 1, 4),
+('c1d2e3f4-g5h6-7890-cdef-gh1234567895', 'vestido niña verano', 'Vestido de algodón fresco, estampado floral, ideal para niñas en días soleados.', 3, 25000, 5, 3, 2, 5),
+('c1d2e3f4-g5h6-7890-cdef-gh1234567896', 'camisa manga larga niño', 'Camisa de algodón 100%, color celeste, con botones al frente y bolsillo lateral.', 7, 21000, 6, 2, 1, 6),
+('c1d2e3f4-g5h6-7890-cdef-gh1234567897', 'falda plisada niña', 'Falda plisada en tela ligera, color rosado pastel, con elástico ajustable en la cintura.', 4, 19000, 7, 4, 2, 7),
+('c1d2e3f4-g5h6-7890-cdef-gh1234567898', 'buzo deportivo unisex', 'Conjunto deportivo de dos piezas (chaqueta + pantalón), material respirable, ideal para actividad física.', 8, 30000, 8, 3, 3, 8),
+('c1d2e3f4-g5h6-7890-cdef-gh1234567899', 'chaqueta jeans niña', 'Chaqueta de mezclilla clásica, resistente y con bolsillos frontales, tallas 6 a 10 años.', 5, 27000, 1, 2, 2, 9),
+('c1d2e3f4-g5h6-7890-cdef-gh1234567800', 'sandalias verano unisex', 'Sandalias cómodas con ajuste de velcro, suela antideslizante, disponibles en tallas 25 a 30.', 12, 15000, 9, 4, 3, 10);
+
+
+INSERT INTO PRODUCTS (id, add_product_id, available, outstanding, created_at, updated_at) VALUES
+('d1e2f3g4-h5i6-7890-defg-hi1234567891', 'c1d2e3f4-g5h6-7890-cdef-gh1234567891', true, true, NOW(), NOW()),
+('d1e2f3g4-h5i6-7890-defg-hi1234567892', 'c1d2e3f4-g5h6-7890-cdef-gh1234567892', true, false, NOW(), NOW()),
+('d1e2f3g4-h5i6-7890-defg-hi1234567893', 'c1d2e3f4-g5h6-7890-cdef-gh1234567893', true, true, NOW(), NOW()),
+('d1e2f3g4-h5i6-7890-defg-hi1234567894', 'c1d2e3f4-g5h6-7890-cdef-gh1234567894', true, false, NOW(), NOW()),
+('d1e2f3g4-h5i6-7890-defg-hi1234567895', 'c1d2e3f4-g5h6-7890-cdef-gh1234567895', true, true, NOW(), NOW()),
+('d1e2f3g4-h5i6-7890-defg-hi1234567896', 'c1d2e3f4-g5h6-7890-cdef-gh1234567896', true, false, NOW(), NOW()),
+('d1e2f3g4-h5i6-7890-defg-hi1234567897', 'c1d2e3f4-g5h6-7890-cdef-gh1234567897', true, true, NOW(), NOW()),
+('d1e2f3g4-h5i6-7890-defg-hi1234567898', 'c1d2e3f4-g5h6-7890-cdef-gh1234567898', true, false, NOW(), NOW()),
+('d1e2f3g4-h5i6-7890-defg-hi1234567899', 'c1d2e3f4-g5h6-7890-cdef-gh1234567899', true, true, NOW(), NOW()),
+('d1e2f3g4-h5i6-7890-defg-hi1234567800', 'c1d2e3f4-g5h6-7890-cdef-gh1234567800', true, false, NOW(), NOW());
 
 
 INSERT INTO CARTS (id, user_id) VALUES
-('880e8400-e29b-41d4-a716-446655440001', '770e8400-e29b-41d4-a716-446655440001'),
-('880e8400-e29b-41d4-a716-446655440002', '770e8400-e29b-41d4-a716-446655440002'),
-('880e8400-e29b-41d4-a716-446655440003', '770e8400-e29b-41d4-a716-446655440003'),
-('880e8400-e29b-41d4-a716-446655440004', '770e8400-e29b-41d4-a716-446655440004'),
-('880e8400-e29b-41d4-a716-446655440005', '770e8400-e29b-41d4-a716-446655440005'),
-('880e8400-e29b-41d4-a716-446655440006', '770e8400-e29b-41d4-a716-446655440006'),
-('880e8400-e29b-41d4-a716-446655440007', '770e8400-e29b-41d4-a716-446655440007'),
-('880e8400-e29b-41d4-a716-446655440008', '770e8400-e29b-41d4-a716-446655440008'),
-('880e8400-e29b-41d4-a716-446655440009', '770e8400-e29b-41d4-a716-446655440009'),
-('880e8400-e29b-41d4-a716-446655440010', '770e8400-e29b-41d4-a716-446655440010');
+('e1f2g3h4-i5j6-7890-efgh-ij1234567891', 'b1c2d3e4-f5g6-7890-bcde-fg1234567891'),
+('e1f2g3h4-i5j6-7890-efgh-ij1234567892', 'b1c2d3e4-f5g6-7890-bcde-fg1234567892'),
+('e1f2g3h4-i5j6-7890-efgh-ij1234567893', 'b1c2d3e4-f5g6-7890-bcde-fg1234567893'),
+('e1f2g3h4-i5j6-7890-efgh-ij1234567894', 'b1c2d3e4-f5g6-7890-bcde-fg1234567894'),
+('e1f2g3h4-i5j6-7890-efgh-ij1234567895', 'b1c2d3e4-f5g6-7890-bcde-fg1234567895'),
+('e1f2g3h4-i5j6-7890-efgh-ij1234567896', 'b1c2d3e4-f5g6-7890-bcde-fg1234567896'),
+('e1f2g3h4-i5j6-7890-efgh-ij1234567897', 'b1c2d3e4-f5g6-7890-bcde-fg1234567897'),
+('e1f2g3h4-i5j6-7890-efgh-ij1234567898', 'b1c2d3e4-f5g6-7890-bcde-fg1234567898'),
+('e1f2g3h4-i5j6-7890-efgh-ij1234567899', 'b1c2d3e4-f5g6-7890-bcde-fg1234567899'),
+('e1f2g3h4-i5j6-7890-efgh-ij1234567800', 'b1c2d3e4-f5g6-7890-bcde-fg1234567800');
 
--- 5. Insertamos UN producto en CADA carrito (10 items de carrito)
+
 INSERT INTO CART_ITEMS (id, cart_id, product_id, quantity) VALUES
-('990e8400-e29b-41d4-a716-446655440001', '880e8400-e29b-41d4-a716-446655440001', '550e8400-e29b-41d4-a716-446655440001', 1),
-('990e8400-e29b-41d4-a716-446655440002', '880e8400-e29b-41d4-a716-446655440002', '550e8400-e29b-41d4-a716-446655440002', 1),
-('990e8400-e29b-41d4-a716-446655440003', '880e8400-e29b-41d4-a716-446655440003', '550e8400-e29b-41d4-a716-446655440003', 1),
-('990e8400-e29b-41d4-a716-446655440004', '880e8400-e29b-41d4-a716-446655440004', '550e8400-e29b-41d4-a716-446655440004', 1),
-('990e8400-e29b-41d4-a716-446655440005', '880e8400-e29b-41d4-a716-446655440005', '550e8400-e29b-41d4-a716-446655440005', 1),
-('990e8400-e29b-41d4-a716-446655440006', '880e8400-e29b-41d4-a716-446655440006', '550e8400-e29b-41d4-a716-446655440006', 1),
-('990e8400-e29b-41d4-a716-446655440007', '880e8400-e29b-41d4-a716-446655440007', '550e8400-e29b-41d4-a716-446655440007', 1),
-('990e8400-e29b-41d4-a716-446655440008', '880e8400-e29b-41d4-a716-446655440008', '550e8400-e29b-41d4-a716-446655440008', 1),
-('990e8400-e29b-41d4-a716-446655440009', '880e8400-e29b-41d4-a716-446655440009', '550e8400-e29b-41d4-a716-446655440009', 1),
-('990e8400-e29b-41d4-a716-446655440010', '880e8400-e29b-41d4-a716-446655440010', '550e8400-e29b-41d4-a716-446655440010', 1);
+('f1g2h3i4-j5k6-7890-fghi-jk1234567891', 'e1f2g3h4-i5j6-7890-efgh-ij1234567891', 'd1e2f3g4-h5i6-7890-defg-hi1234567891', 1),
+('f1g2h3i4-j5k6-7890-fghi-jk1234567892', 'e1f2g3h4-i5j6-7890-efgh-ij1234567892', 'd1e2f3g4-h5i6-7890-defg-hi1234567892', 1),
+('f1g2h3i4-j5k6-7890-fghi-jk1234567893', 'e1f2g3h4-i5j6-7890-efgh-ij1234567893', 'd1e2f3g4-h5i6-7890-defg-hi1234567893', 1),
+('f1g2h3i4-j5k6-7890-fghi-jk1234567894', 'e1f2g3h4-i5j6-7890-efgh-ij1234567894', 'd1e2f3g4-h5i6-7890-defg-hi1234567894', 1),
+('f1g2h3i4-j5k6-7890-fghi-jk1234567895', 'e1f2g3h4-i5j6-7890-efgh-ij1234567895', 'd1e2f3g4-h5i6-7890-defg-hi1234567895', 1),
+('f1g2h3i4-j5k6-7890-fghi-jk1234567896', 'e1f2g3h4-i5j6-7890-efgh-ij1234567896', 'd1e2f3g4-h5i6-7890-defg-hi1234567896', 1),
+('f1g2h3i4-j5k6-7890-fghi-jk1234567897', 'e1f2g3h4-i5j6-7890-efgh-ij1234567897', 'd1e2f3g4-h5i6-7890-defg-hi1234567897', 1),
+('f1g2h3i4-j5k6-7890-fghi-jk1234567898', 'e1f2g3h4-i5j6-7890-efgh-ij1234567898', 'd1e2f3g4-h5i6-7890-defg-hi1234567898', 1),
+('f1g2h3i4-j5k6-7890-fghi-jk1234567899', 'e1f2g3h4-i5j6-7890-efgh-ij1234567899', 'd1e2f3g4-h5i6-7890-defg-hi1234567899', 1),
+('f1g2h3i4-j5k6-7890-fghi-jk1234567800', 'e1f2g3h4-i5j6-7890-efgh-ij1234567800', 'd1e2f3g4-h5i6-7890-defg-hi1234567800', 1);
 
--- 6. Insertamos 10 ÓRDENES (una por cada carrito/usuario)
-INSERT INTO ORDERS (id, cart_id, status, total, created_at) VALUES
-('aa0e8400-e29b-41d4-a716-446655440001', '880e8400-e29b-41d4-a716-446655440001', 'completed', 35000, NOW()),
-('aa0e8400-e29b-41d4-a716-446655440002', '880e8400-e29b-41d4-a716-446655440002', 'completed', 22000, NOW()),
-('aa0e8400-e29b-41d4-a716-446655440003', '880e8400-e29b-41d4-a716-446655440003', 'completed', 28000, NOW()),
-('aa0e8400-e29b-41d4-a716-446655440004', '880e8400-e29b-41d4-a716-446655440004', 'completed', 18000, NOW()),
-('aa0e8400-e29b-41d4-a716-446655440005', '880e8400-e29b-41d4-a716-446655440005', 'completed', 25000, NOW()),
-('aa0e8400-e29b-41d4-a716-446655440006', '880e8400-e29b-41d4-a716-446655440006', 'pending', 21000, NOW()),
-('aa0e8400-e29b-41d4-a716-446655440007', '880e8400-e29b-41d4-a716-446655440007', 'pending', 19000, NOW()),
-('aa0e8400-e29b-41d4-a716-446655440008', '880e8400-e29b-41d4-a716-446655440008', 'pending', 30000, NOW()),
-('aa0e8400-e29b-41d4-a716-446655440009', '880e8400-e29b-41d4-a716-446655440009', 'shipped', 27000, NOW()),
-('aa0e8400-e29b-41d4-a716-446655440010', '880e8400-e29b-41d4-a716-446655440010', 'shipped', 15000, NOW());
 
--- 7. Insertamos 10 ITEMS DE ORDEN (uno por cada orden)
+INSERT INTO ORDERS (id, cart_id, created_at) VALUES
+('g1h2i3j4-k5l6-7890-ghij-kl1234567891', 'e1f2g3h4-i5j6-7890-efgh-ij1234567891', NOW()),
+('g1h2i3j4-k5l6-7890-ghij-kl1234567892', 'e1f2g3h4-i5j6-7890-efgh-ij1234567892', NOW()),
+('g1h2i3j4-k5l6-7890-ghij-kl1234567893', 'e1f2g3h4-i5j6-7890-efgh-ij1234567893', NOW()),
+('g1h2i3j4-k5l6-7890-ghij-kl1234567894', 'e1f2g3h4-i5j6-7890-efgh-ij1234567894', NOW()),
+('g1h2i3j4-k5l6-7890-ghij-kl1234567895', 'e1f2g3h4-i5j6-7890-efgh-ij1234567895', NOW()),
+('g1h2i3j4-k5l6-7890-ghij-kl1234567896', 'e1f2g3h4-i5j6-7890-efgh-ij1234567896', NOW()),
+('g1h2i3j4-k5l6-7890-ghij-kl1234567897', 'e1f2g3h4-i5j6-7890-efgh-ij1234567897', NOW()),
+('g1h2i3j4-k5l6-7890-ghij-kl1234567898', 'e1f2g3h4-i5j6-7890-efgh-ij1234567898', NOW()),
+('g1h2i3j4-k5l6-7890-ghij-kl1234567899', 'e1f2g3h4-i5j6-7890-efgh-ij1234567899', NOW()),
+('g1h2i3j4-k5l6-7890-ghij-kl1234567800', 'e1f2g3h4-i5j6-7890-efgh-ij1234567800', NOW());
+
+
 INSERT INTO ORDER_ITEMS (id, order_id, product_id, price, quantity) VALUES
-('bb0e8400-e29b-41d4-a716-446655440001', 'aa0e8400-e29b-41d4-a716-446655440001', '550e8400-e29b-41d4-a716-446655440001', 35000, 1),
-('bb0e8400-e29b-41d4-a716-446655440002', 'aa0e8400-e29b-41d4-a716-446655440002', '550e8400-e29b-41d4-a716-446655440002', 22000, 1),
-('bb0e8400-e29b-41d4-a716-446655440003', 'aa0e8400-e29b-41d4-a716-446655440003', '550e8400-e29b-41d4-a716-446655440003', 28000, 1),
-('bb0e8400-e29b-41d4-a716-446655440004', 'aa0e8400-e29b-41d4-a716-446655440004', '550e8400-e29b-41d4-a716-446655440004', 18000, 1),
-('bb0e8400-e29b-41d4-a716-446655440005', 'aa0e8400-e29b-41d4-a716-446655440005', '550e8400-e29b-41d4-a716-446655440005', 25000, 1),
-('bb0e8400-e29b-41d4-a716-446655440006', 'aa0e8400-e29b-41d4-a716-446655440006', '550e8400-e29b-41d4-a716-446655440006', 21000, 1),
-('bb0e8400-e29b-41d4-a716-446655440007', 'aa0e8400-e29b-41d4-a716-446655440007', '550e8400-e29b-41d4-a716-446655440007', 19000, 1),
-('bb0e8400-e29b-41d4-a716-446655440008', 'aa0e8400-e29b-41d4-a716-446655440008', '550e8400-e29b-41d4-a716-446655440008', 30000, 1),
-('bb0e8400-e29b-41d4-a716-446655440009', 'aa0e8400-e29b-41d4-a716-446655440009', '550e8400-e29b-41d4-a716-446655440009', 27000, 1),
-('bb0e8400-e29b-41d4-a716-446655440010', 'aa0e8400-e29b-41d4-a716-446655440010', '550e8400-e29b-41d4-a716-446655440010', 15000, 1);
+('h1i2j3k4-l5m6-7890-hijk-lm1234567891', 'g1h2i3j4-k5l6-7890-ghij-kl1234567891', 'd1e2f3g4-h5i6-7890-defg-hi1234567891', 35000, 1),
+('h1i2j3k4-l5m6-7890-hijk-lm1234567892', 'g1h2i3j4-k5l6-7890-ghij-kl1234567892', 'd1e2f3g4-h5i6-7890-defg-hi1234567892', 22000, 1),
+('h1i2j3k4-l5m6-7890-hijk-lm1234567893', 'g1h2i3j4-k5l6-7890-ghij-kl1234567893', 'd1e2f3g4-h5i6-7890-defg-hi1234567893', 28000, 1),
+('h1i2j3k4-l5m6-7890-hijk-lm1234567894', 'g1h2i3j4-k5l6-7890-ghij-kl1234567894', 'd1e2f3g4-h5i6-7890-defg-hi1234567894', 18000, 1),
+('h1i2j3k4-l5m6-7890-hijk-lm1234567895', 'g1h2i3j4-k5l6-7890-ghij-kl1234567895', 'd1e2f3g4-h5i6-7890-defg-hi1234567895', 25000, 1),
+('h1i2j3k4-l5m6-7890-hijk-lm1234567896', 'g1h2i3j4-k5l6-7890-ghij-kl1234567896', 'd1e2f3g4-h5i6-7890-defg-hi1234567896', 21000, 1),
+('h1i2j3k4-l5m6-7890-hijk-lm1234567897', 'g1h2i3j4-k5l6-7890-ghij-kl1234567897', 'd1e2f3g4-h5i6-7890-defg-hi1234567897', 19000, 1),
+('h1i2j3k4-l5m6-7890-hijk-lm1234567898', 'g1h2i3j4-k5l6-7890-ghij-kl1234567898', 'd1e2f3g4-h5i6-7890-defg-hi1234567898', 30000, 1),
+('h1i2j3k4-l5m6-7890-hijk-lm1234567899', 'g1h2i3j4-k5l6-7890-ghij-kl1234567899', 'd1e2f3g4-h5i6-7890-defg-hi1234567899', 27000, 1),
+('h1i2j3k4-l5m6-7890-hijk-lm1234567800', 'g1h2i3j4-k5l6-7890-ghij-kl1234567800', 'd1e2f3g4-h5i6-7890-defg-hi1234567800', 15000, 1);
