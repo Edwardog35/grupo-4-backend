@@ -1,54 +1,50 @@
 
 
 services:
-  mysql:
+  mysql-server:
     image: mysql:8.4
     container_name: kids4kids-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: 55225522
-      MYSQL_DATABASE: kids4kids
+    - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASS}
+    - MYSQL_USER=${DB_USER}
+    - MYSQL_DATABASE=${DB_NAME}
+    - MYSQL_PASSWORD=${DB_PASS}
     
     ports:
     - "3307:3306"
+
+    volumes:
+      - ./data_mysql:/var/lib/mysql
     
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p55225522"]
-      timeout: 30s
-      retries: 10
-      start_period: 40s
+   
 
   flyway:
     image: flyway/flyway:11.15.0-alpine
     container_name: kids4kids-flyway
     depends_on:
-      mysql:
-        condition: service_healthy
+       - mysql-server
+      
     volumes:
       - ./src/database/mysql:/flyway/sql
-    environment:
-      FLYWAY_URL: jdbc:mysql://mysql:3306/kids4kids?allowPublicKeyRetrieval=true&useSSL=false
-      FLYWAY_USER: root
-      FLYWAY_PASSWORD: 55225522
-      FLYWAY_SCHEMAS: kids4kids
-      FLYWAY_CONNECT_RETRIES: 3
+    
 
-    command: -locations=filesystem:/flyway/sql migrate
-  
+    command: -url=jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}?allowPublicKeyRetrieval=true -user=${DB_USER} -password=${DB_PASS} -connectRetries=10 migrate
   api:
     build: 
       context: .
       dockerfile: Dockerfile
     container_name: kids4kids-api
     depends_on:
-      flyway:
-        condition: service_completed_successfully
+     - flyway
+       
 
     environment:
-      DB_HOST: mysql
-      DB_PORT: 3306
+      
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
       DB_USER: root
-      DB_PASS: 55225522
-      DB_NAME: kids4kids
+      DB_PASS: ${DB_PASS}
+      DB_NAME: ${DB_NAME}
     ports:
       - "3000:8080"
     
