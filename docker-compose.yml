@@ -1,52 +1,57 @@
-
+version: "3.9"
 
 services:
   mysql-server:
     image: mysql:8.4
     container_name: kids4kids-mysql
     environment:
-    - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASS}
-    - MYSQL_USER=${DB_USER}
-    - MYSQL_DATABASE=${DB_NAME}
-    - MYSQL_PASSWORD=${DB_PASS}
-    
+      - MYSQL_ROOT_PASSWORD=${DB_PASS}
+      - MYSQL_DATABASE=${DB_NAME}
     ports:
-    - "3307:3306"
-
+      - "3307:3306"
     volumes:
-      - ./data_mysql:/var/lib/mysql
-    
-   
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
 
   flyway:
-    image: flyway/flyway:11.15.0-alpine
-    container_name: kids4kids-flyway
+    image: flyway/flyway:10
     depends_on:
-       - mysql-server
-      
+      mysql-server:
+        condition: service_healthy
     volumes:
-      - ./src/database/mysql:/flyway/sql
-    
+      - ./database/mysql:/flyway/sql:ro
+    command: [
+      "-connectRetries=60",
+      "-locations=filesystem:/flyway/sql",
+      "-url=jdbc:mysql://mysql-server:3306/${DB_NAME}",
+      "-user=${DB_USER}",
+      "-password=${DB_PASS}",
+      "migrate"
+    ]
 
-    command: -url=jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}?allowPublicKeyRetrieval=true -user=${DB_USER} -password=${DB_PASS} -connectRetries=10 migrate
   api:
-    build: 
+    build:
       context: .
       dockerfile: Dockerfile
     container_name: kids4kids-api
     depends_on:
-     - flyway
-       
-
+      flyway:
+        condition: service_completed_successfully
     environment:
-      
       DB_HOST: ${DB_HOST}
       DB_PORT: ${DB_PORT}
-      DB_USER: root
+      DB_USER: ${DB_USER}
       DB_PASS: ${DB_PASS}
       DB_NAME: ${DB_NAME}
     ports:
       - "3000:8080"
-    
+    restart: unless-stopped
 
-
+volumes:
+  db_data:
